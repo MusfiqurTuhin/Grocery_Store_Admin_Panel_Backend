@@ -66,9 +66,9 @@ test('must update a product', (t) => {
 test('must delete a product', (t) => {
     const productId = 1;
 
-    const expected = productService.removeProduct(productId);
+    const removed = productService.removeProduct(productId);
 
-    t.is(expected, undefined);
+    t.is(removed.id, productId);
 
     // Trying to retrieve a removed product, and expect it to be "undefined"
     const product = productService.getProduct(productId);
